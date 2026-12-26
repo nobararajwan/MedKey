@@ -1,0 +1,25 @@
+MEDKEY ON INFINITYFREE - QUICK STEPS
+
+BEFORE UPLOADING
+1. Open upload_to_htdocs/db.php in Notepad.
+2. Set INITIAL_ADMIN_PASSWORD and DEFAULT_DOCTOR_PASSWORD to your own strong values.
+   (Do this before the first page load. The admin account is created from it on first run.)
+
+DATABASE
+3. InfinityFree Control Panel -> MySQL Databases -> create a database (e.g. "medkey").
+   Write down: hostname (sqlXXX.infinityfree.com), full database name (if0_...), username, password.
+4. Click "Admin" next to the database (opens phpMyAdmin) -> Import -> choose schema_hosting.sql -> Go.
+5. Put the 4 values from step 3 into db.php ($DB_HOST, $DB_NAME, $DB_USER, $DB_PASS).
+
+UPLOAD
+6. Control Panel -> File Manager (or FileZilla/FTP) -> open the htdocs folder, delete the default files.
+7. Upload everything INSIDE upload_to_htdocs/ straight into htdocs (index.php must be directly in htdocs).
+   Do NOT upload schema_hosting.sql.
+
+TEST
+8. Open https://your-subdomain.infinityfreeapp.com -> sign in as: admin / (your INITIAL_ADMIN_PASSWORD).
+   Sample doctors D0001-D0003 use DEFAULT_DOCTOR_PASSWORD and must change it at first login.
+
+AFTER IT WORKS
+- Sample patients (F0001, M0001, F0002, M0002) are demo data with no password.
+- You can delete the sample doctors under Doctors (admin) if you don't want demo accounts on a public site.
